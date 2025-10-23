@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .home-container {
+            max-width: 600px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .link-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .welcome-section h1 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .welcome-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+
+        .books-section {
+            margin-top: 30px;
+        }
+
+        .book-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .book-form input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .book-form button {
+            width: auto;
+            padding: 12px 30px;
+            margin: 0;
+        }
+
+        .books-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .book-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .book-item:hover {
+            transform: translateX(5px);
+            background: #e9ecef;
+        }
+
+        .book-title {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            padding: 8px 16px;
+            width: auto;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="container">
+        <h1>📚 Book Tracker</h1>
+        <p>Welcome back! Please login to continue.</p>
+        <div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter your username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button onclick="handleLogin()">Login</button>
+        </div>
+        <div class="link-text">
+            Don't have an account? <a onclick="showPage('register')">Register here</a>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="container hidden">
+        <h1>📚 Book Tracker</h1>
+        <p>Create your account to start tracking books!</p>
+        <div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="registerUsername" placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword" placeholder="Choose a password">
+            </div>
+            <button onclick="handleRegister()">Register</button>
+        </div>
+        <div class="link-text">
+            Already have an account? <a onclick="showPage('login')">Login here</a>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="container home-container hidden">
+        <div class="welcome-section">
+            <h1>Welcome, <span id="welcomeUsername"></span>! 📚</h1>
+            <p>Start building your reading collection</p>
+        </div>
+
+        <div class="books-section">
+            <h2>Add a Book</h2>
+            <div class="book-form">
+                <input type="text" id="newBookInput" placeholder="Enter book title">
+                <button onclick="handleAddBook()">Add</button>
+            </div>
+
+            <h2>My Books (<span id="bookCount">0</span>)</h2>
+            <div id="emptyState" class="empty-state">
+                <p>No books yet. Add your first book above!</p>
+            </div>
+            <ul id="booksList" class="books-list"></ul>
+        </div>
+
+        <button onclick="handleLogout()" class="logout-btn">Logout</button>
+    </div>
+
+    <script>
+        // In-memory storage (simulating localStorage functionality)
+        let users = [];
+        let currentUser = null;
+
+        // Initialize from window.storage if available
+        async function initStorage() {
+            if (window.storage) {
+                try {
+                    const usersResult = await window.storage.get('users');
+                    if (usersResult) {
+                        users = JSON.parse(usersResult.value);
+                    }
+                    const currentResult = await window.storage.get('currentUser');
+                    if (currentResult) {
+                        currentUser = currentResult.value;
+                        showPage('home');
+                        loadUserBooks();
+                    }
+                } catch (error) {
+                    console.log('Storage not available, using in-memory storage');
+                }
+            }
+        }
+
+        // Save to persistent storage if available
+        async function saveToStorage() {
+            if (window.storage) {
+                try {
+                    await window.storage.set('users', JSON.stringify(users));
+                } catch (error) {
+                    console.log('Failed to save to storage');
+                }
+            }
+        }
+
+        async function saveCurrentUser() {
+            if (window.storage) {
+                try {
+                    if (currentUser) {
+                        await window.storage.set('currentUser', currentUser);
+                    } else {
+                        await window.storage.delete('currentUser');
+                    }
+                } catch (error) {
+                    console.log('Failed to save current user');
+                }
+            }
+        }
+
+        // Page navigation
+        function showPage(page) {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('homePage').classList.add('hidden');
+
+            if (page === 'login') {
+                document.getElementById('loginPage').classList.remove('hidden');
+            } else if (page === 'register') {
+                document.getElementById('registerPage').classList.remove('hidden');
+            } else if (page === 'home') {
+                document.getElementById('homePage').classList.remove('hidden');
+            }
+        }
+
+        // Register functionality
+        async function handleRegister() {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value;
+
+            if (!username || !password) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists!');
+                return;
+            }
+
+            users.push({
+                username: username,
+                password: password,
+                books: []
+            });
+
+            await saveToStorage();
+            alert('Registration successful! Please login.');
+            document.getElementById('registerUsername').value = '';
+            document.getElementById('registerPassword').value = '';
+            showPage('login');
+        }
+
+        // Login functionality
+        async function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = username;
+                await saveCurrentUser();
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+                showPage('home');
+                loadUserBooks();
+            } else {
+                alert('Invalid Credentials!');
+            }
+        }
+
+        // Load user books
+        function loadUserBooks() {
+            const user = users.find(u => u.username === currentUser);
+            if (!user) return;
+
+            document.getElementById('welcomeUsername').textContent = currentUser;
+            document.getElementById('bookCount').textContent = user.books.length;
+
+            const booksList = document.getElementById('booksList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (user.books.length === 0) {
+                emptyState.style.display = 'block';
+                booksList.innerHTML = '';
+            } else {
+                emptyState.style.display = 'none';
+                booksList.innerHTML = user.books.map(book => `
+                    <li class="book-item">
+                        <span class="book-title">${book.title}</span>
+                        <button class="delete-btn" onclick="handleDeleteBook(${book.id})">Delete</button>
+                    </li>
+                `).join('');
+            }
+        }
+
+        // Add book
+        async function handleAddBook() {
+            const input = document.getElementById('newBookInput');
+            const bookTitle = input.value.trim();
+
+            if (!bookTitle) return;
+
+            const user = users.find(u => u.username === currentUser);
+            if (!user) return;
+
+            const newBook = {
+                id: Date.now(),
+                title: bookTitle
+            };
+
+            user.books.push(newBook);
+            await saveToStorage();
+            input.value = '';
+            loadUserBooks();
+        }
+
+        // Delete book
+        async function handleDeleteBook(bookId) {
+            const user = users.find(u => u.username === currentUser);
+            if (!user) return;
+
+            user.books = user.books.filter(b => b.id !== bookId);
+            await saveToStorage();
+            loadUserBooks();
+        }
+
+        // Logout
+        async function handleLogout() {
+            currentUser = null;
+            await saveCurrentUser();
+            showPage('login');
+        }
+
+        // Handle Enter key for inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            initStorage();
+
+            document.getElementById('loginUsername').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+
+            document.getElementById('registerUsername').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleRegister();
+            });
+
+            document.getElementById('registerPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleRegister();
+            });
+
+            document.getElementById('newBookInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleAddBook();
+            });
+        });
+    </script>
+</body>
+</html>
